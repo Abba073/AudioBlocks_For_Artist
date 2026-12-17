@@ -1,7 +1,7 @@
 import { describe, expect, it, beforeEach, afterEach, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { I18nProvider, useI18n } from "@/context/I18nContext";
+import { I18nProvider, useI18n, useOptionalI18n } from "@/context/I18nContext";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import Provider from "@/context/provider";
 import en from "@/locales/en";
@@ -96,6 +96,30 @@ describe("I18nProvider", () => {
     const spy = vi.spyOn(console, "error").mockImplementation(() => {});
     expect(() => render(<LocaleProbe />)).toThrow(/within an I18nProvider/);
     spy.mockRestore();
+  });
+});
+
+describe("useOptionalI18n (#970)", () => {
+  // LanguageSwitcher exercises this indirectly; these cover the hook itself,
+  // since "merely i18n-aware" components rely on it returning null rather
+  // than throwing when no provider is mounted.
+  function OptionalLocaleProbe() {
+    const i18n = useOptionalI18n();
+    return <span data-testid="optional-locale">{i18n ? i18n.locale : "none"}</span>;
+  }
+
+  it("returns null when used outside an I18nProvider", () => {
+    render(<OptionalLocaleProbe />);
+    expect(screen.getByTestId("optional-locale")).toHaveTextContent("none");
+  });
+
+  it("returns the live context value when used inside an I18nProvider", async () => {
+    render(
+      <I18nProvider>
+        <OptionalLocaleProbe />
+      </I18nProvider>
+    );
+    await waitFor(() => expect(screen.getByTestId("optional-locale")).toHaveTextContent("en"));
   });
 });
 
