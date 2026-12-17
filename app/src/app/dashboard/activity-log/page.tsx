@@ -60,7 +60,7 @@ export default function ActivityLogPage() {
                 </div>
               </div>
               <div className="flex-1">
-                <h3 className="font-semibold text-text">{item.title}</h3>
+                <p className="font-semibold text-text">{item.title}</p>
                 <p className="text-sm text-text-muted mt-1">{item.description}</p>
                 <span className="text-xs text-text-muted mt-2 block">{item.date}</span>
               </div>
