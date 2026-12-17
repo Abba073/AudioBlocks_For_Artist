@@ -17,7 +17,10 @@ export default function ReferralProgramPage() {
   const [copyError, setCopyError] = useState(false);
   const profile = useArtistProfile();
 
-  const baseUrl = process.env.NEXT_PUBLIC_LISTENER_APP_URL || process.env.NEXT_PUBLIC_BASE_URL || "https://audioblocks.io";
+  const baseUrl =
+    process.env.NEXT_PUBLIC_LISTENER_APP_URL ||
+    process.env.NEXT_PUBLIC_BASE_URL ||
+    "https://audioblocks.io";
   const referralCode = profile.referralCode || profile.handle;
   const referralLink = `${baseUrl}/join?ref=${referralCode}`;
 
@@ -64,7 +67,7 @@ export default function ReferralProgramPage() {
 
       <div className="bg-surface rounded-xl border border-border p-6 space-y-6">
         <div>
-          <h3 className="font-semibold text-lg text-text">Your Referral Link</h3>
+          <h2 className="font-semibold text-lg text-text">Your Referral Link</h2>
           <p className="text-sm text-text-muted mt-1">
             Share this link with your network to start earning.
           </p>
@@ -101,7 +104,7 @@ export default function ReferralProgramPage() {
               </button>
             )}
           </div>
-          
+
           {copyError && (
             <p className="mt-2 text-sm text-error flex items-center gap-1">
               <AlertCircle size={14} />
