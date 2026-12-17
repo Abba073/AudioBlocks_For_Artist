@@ -76,7 +76,7 @@ const ArtistPortalHero = () => {
             <div className="p-3 rounded-full bg-[#D2045B]/10">
               <Music className="h-6 w-6 text-[#D2045B]" />
             </div>
-            <h3 className="text-white font-bold text-lg">Mint Music NFTs</h3>
+            <p className="text-white font-bold text-lg">Mint Music NFTs</p>
             <p className="text-[#A3A3A3] text-sm text-center">
               Turn your tracks into tradeable assets
             </p>
@@ -86,7 +86,7 @@ const ArtistPortalHero = () => {
             <div className="p-3 rounded-full bg-[#885FA8]/10">
               <Users className="h-6 w-6 text-[#885FA8]" />
             </div>
-            <h3 className="text-white font-bold text-lg">Engage Fans</h3>
+            <p className="text-white font-bold text-lg">Engage Fans</p>
             <p className="text-[#A3A3A3] text-sm text-center">
               Build direct relationships with your audience
             </p>
@@ -96,7 +96,7 @@ const ArtistPortalHero = () => {
             <div className="p-3 rounded-full bg-[#D2045B]/10">
               <TrendingUp className="h-6 w-6 text-[#D2045B]" />
             </div>
-            <h3 className="text-white font-bold text-lg">Earn More</h3>
+            <p className="text-white font-bold text-lg">Earn More</p>
             <p className="text-[#A3A3A3] text-sm text-center">
               Keep more of what you earn with transparent royalties
             </p>
